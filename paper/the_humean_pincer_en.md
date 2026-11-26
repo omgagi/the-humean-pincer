@@ -54,7 +54,43 @@ The three core axioms (`CoreAxioms M w0`) are:
 
 ---
 
-## 3. The Humean Pincer (`hume_wf_retracts`, 0 Axioms)
+## 3. Conditional Proofs of the Five-Floor Supreme Profile (`§32`, `§81–§84`, `§93`, `§113`)
+
+Before mapping the skeptical exits, `F*+` formalizes — with every single bridge premise isolated and every denial witnessed by an explicit countermodel — the conditional derivation of a unique uncaused, omnipotent, omniscient, and perfectly good ground (`SupremeProfile` / `Profile314`). Crucially, the constructive core of every attribute derivation uses **zero classical axioms** (`0` axioms).
+
+### 3.1 Floor 1 — Uncaused Necessary Unique Ground (`§32`, `§50`, `§67`)
+- **[`uncaused_routeA`](../F_star_plus_v3_19.lean#L3314-L3328):** given `CoreAxioms`, `NoContingentGroundsNecessary` (`NoCGN`), and `NoBruteNecessaryMultiplicity` (`NoBrute`), there exists a unique necessary entity `u` (`∀ v, M.NecEx w0 v → v = u`) that is the sole ground of `Cont w0` and is **uncaused** in the precise grounding sense: `∀ Z, ¬ M.G w0 Z (fun x => x = u)`.
+- **Alternative routes:** [`uncaused_routeB`](../F_star_plus_v3_19.lean#L3345) replaces `NoBrute` with `WellFounded (inducedSG M w0)`, and [`routeC`](../F_star_plus_v3_19.lean#L5289) derives an uncaused necessary member from `Cut + UniqueGM` without `WF`, `NoBrute`, or `GDG`.
+- **[`first_ground_theorem_dn`](../F_star_plus_v3_19.lean#L7209) / [`first_ground_theorem`](../F_star_plus_v3_19.lean#L7279):** combines the minimal nine primitives (`Primitives`) to yield a unique `FirstGround` (necessary, sole source of contingent reality, unlimited, uncaused, non-physical, indeterministic agential power), whose joint consistency is verified by [`first_ground_premises_consistent`](../F_star_plus_v3_19.lean#L7518).
+
+### 3.2 Floor 2 — Omnipotence and Uncapped Power (`§81`, `§85`, `§113`)
+- **Definitions ([`F_star_plus_v3_19.lean:8617–8628`](../F_star_plus_v3_19.lean#L8617-L8628)):**
+  - `CanBring M w0 u p`: there is a possible world `v` (`v = w0 ∨ M.R w0 v`) in which `p v` holds, `u` exists, and every contingent plurality in `v` is grounded solely in `u` (`SoleSource M v u`).
+  - `Omnipotent M w0 u := ∀ p, PossibleSt M w0 p → CanBring M w0 u p` (every possible state is within `u`'s power).
+  - Explicit bridge premise `ModalPlenitude M w0`: across every accessible world `v`, `AxA2 v`, `DistDownCont M v`, and every ground member is necessary at `w0`.
+- **[`omnipotent_of_plenitude`](../F_star_plus_v3_19.lean#L8645-L8657) (0 axioms):** proves constructively that a unique sole-source necessary ground satisfying `ModalPlenitude` is `Omnipotent`.
+- **[`omnipotent_needs_modal_A2`](../F_star_plus_v3_19.lean#L8661-L8670) (0 axioms):** proves necessity of the modal-`A2` component — `ModalPlenitude` cannot be weakened there. Countermodels: [`mcear_not_plenitude`](../F_star_plus_v3_19.lean#L8717) and [`sp_mut_Plenitude`](../F_star_plus_v3_19.lean#L9948).
+- **Paradox & cap boundaries:** [`omnipotent_iff_modal`](../F_star_plus_v3_19.lean#L9121) establishes equivalence with `ModalOmnipotent`, [`stone_paradox_blocked`](../F_star_plus_v3_19.lean#L9163) blocks the Paradox of the Stone inside the semantics, and [`noCap_of_fg`](../F_star_plus_v3_19.lean#L12700-L12705) proves `NoCap M w0 u` under `LimitRequiresExternalDep`.
+
+### 3.3 Floor 3 — Stratified Omniscience (`§82`, `§92`)
+- **Definitions ([`F_star_plus_v3_19.lean:8841–8851`](../F_star_plus_v3_19.lean#L8841-L8851)):** propositions are typed as `p : M.W → Prop` (strictly above the entity domain `D`), avoiding reification of a "set of all truths" — [`grim_no_set_of_all_truths`](../F_star_plus_v3_19.lean#L8867-L8869) (**0 axioms**) proves Cantor/Grim non-reification directly.
+- **[`omniscient_of_pk`](../F_star_plus_v3_19.lean#L8854-L8858) (0 axioms)** and **[`omniscientC_of_pk2`](../F_star_plus_v3_19.lean#L10471):** derive `Omniscient` (`∀ p, p w0 → K w0 u p`) from the explicit Anscombe/Aquinas bridge `PracticalKnowledge` / `PK2` (an agent knows the actual states it brings about). With factivity (`FactiveK`), `u` knows **exactly** the truths ([`omniscient_exact`](../F_star_plus_v3_19.lean#L8861-L8863)).
+- **Explicit honesty:** [`selection_not_knowledge`](../F_star_plus_v3_19.lean) confirms `PK2` remains a premise, and `knowledge_is_contingent` (**0 axioms**) proves this knowledge is world-relative (dropping classical divine simplicity).
+
+### 3.4 Floor 4 — Perfect Goodness: Two Independent Constructive Routes (`§83`, `§93`, `§167`)
+`PerfectlyGood M w0 Bad Wills u := ∀ p, Wills w0 u p → ¬ Bad p` ([`#L8885–L8887`](../F_star_plus_v3_19.lean#L8885-L8887)): `u` never intentionally wills what is bad. The formalization proves `PerfectlyGood` by **two independent 0-axiom routes**, each paired with explicit countermodels showing what happens when its axiological premise is dropped:
+
+1. **Route 1 — Rationality Without External Defect ([`good_of_rational`](../F_star_plus_v3_19.lean#L8896-L8900), 0 axioms):** given omniscience (`Omniscient`), uncausedness (`∀ Z, ¬ M.G w0 Z (fun y => y = u)`), and the explicit Swinburnean premise `RationalNoDefect` (an ungrounded agent does not will what it knows to be bad), `PerfectlyGood` follows directly. Dropping `RationalNoDefect` is consistent and witnessed by [`evil_maker_countermodel`](../F_star_plus_v3_19.lean#L9086) (with denial cost [`rnd_cost`](../F_star_plus_v3_19.lean#L8906)).
+2. **Route 2 — Privative Theory of Evil ([`good_of_privative`](../F_star_plus_v3_19.lean#L10549-L10554) & [`maximally_evil_contradicts_aseity`](../F_star_plus_v3_19.lean#L10561-L10566), 0 axioms):** defines `Privation` (`p` holds iff some good `g` is absent) and the deniable premise `PrivativeTheory Good Bad`. Proves [`law_symmetry_broken`](../F_star_plus_v3_19.lean#L10523-L10529) (**0 axioms**: a privative theory cannot admit its mirror). Together with the value-neutral action premise `EndsPositive` (an agent without lack `¬ Lacks M w0 u` does not take pure privation as its end), proves both `PerfectlyGood` and `¬ MaximallyEvil` constructively. Independence is proved by [`mirror_theory`](../F_star_plus_v3_19.lean#L10580) and [`s311_mut_Priv`](../F_star_plus_v3_19.lean#L11037). In `v3.19` (`§167`), the quantitative core is generalized to arbitrary finite ratios `c` via `law_asymmetry_bounded`.
+
+### 3.5 Floor 5 — Master Five-Floor Theorems (`§84`, `§113`)
+- **[`supreme_profile_theorem_dn`](../F_star_plus_v3_19.lean#L8937-L8955) (0 axioms)** and **[`supreme_profile_theorem`](../F_star_plus_v3_19.lean#L8957-L8964):** from `Premises310C` / `Premises310`, prove existence and uniqueness of `u` satisfying `SupremeProfile` (`FirstGround ∧ Omnipotent ∧ Omniscient ∧ PerfectlyGood`).
+- **[`supreme314_theorem`](../F_star_plus_v3_19.lean#L12713-L12722) (choice-free):** under the privative route (`Premises311`) plus `LimitRequiresExternalDep`, proves existence and uniqueness of `u` satisfying `Profile314` (all five floors plus `NoCap`).
+- **[`encierro_v310`](../F_star_plus_v3_19.lean#L8967-L8975) (classical):** proves that denying the existence and uniqueness of `SupremeProfile` entails paying at least one of **12 explicitly named costs** (`CostA3`, `CostA2`, `CostST`, `CostGDG`, `CostNB`, `CostDD`, `CostCL`, `CostDic`, `CostCh`, `CostPlen`, `CostPK`, or `CostRND`).
+
+---
+
+## 4. The Humean Pincer (`hume_wf_retracts`, 0 Axioms)
 
 The sharpest constructive result in the entire formalization (`F_star_plus_v3_19.lean`, lines `13021–13030`) requires **neither** global plural grounding (`A2`), **nor** spacetime premises (`STPrem`), **nor** classical logic.
 
@@ -81,7 +117,7 @@ Hume's own corpus remains **consistent** (`hume_corpus_consistent`) — precisel
 
 ---
 
-## 4. The Open-Bar Naturalism Theorem (§168)
+## 5. The Open-Bar Naturalism Theorem (§168)
 
 `OpenBarNaturalism` gathers the full package that popular naturalism frequently assumes simultaneously:
 `wf` (`WellFounded`), `contingency` (`STCont ∧ ST st`), `stprem` (`STPrem`), `localPSR` (`LocalPSR`), `a3` (`AxA3`), `nChance` (`ChanceNeedsST`), `induction` (`InductiveReliability p dec n k` with `k + 2 ≤ n`), `zab1` (`ZAB1`), `natExhausts` (`OppyCorpus`), and the explicitly declared bridge `measureBorne` (`MeasureBorne`).
@@ -101,9 +137,9 @@ Hume's own corpus remains **consistent** (`hume_corpus_consistent`) — precisel
 
 ---
 
-## 5. Induction, Fixed Points, Compression, Collapse, and Bounded Value Asymmetry (`§150–§167`)
+## 6. Induction, Fixed Points, Compression, Collapse, and Bounded Value Asymmetry (`§150–§167`)
 
-### 5.1 Inductive Reliability (`§150–§152`)
+### 6.1 Inductive Reliability (`§150–§152`)
 Modeled in an externalist reliabilist framework (Goldman, 1979) over the space of `2^n` histories with an objective measure `p` and lawlike histories describable in `< k + 1` bits under any fixed decoder `dec` (theorems hold universally for all `dec`; Goodman's projectibility predicate is parameterized, not solved):
 
 - **`uniform_no_induction`** (choice-free): under a uniform measure with `k + 2 ≤ n`, induction is **not** reliable.
@@ -111,24 +147,24 @@ Modeled in an externalist reliabilist framework (Goldman, 1979) over the space o
 - **`induction_trilemma`** (classical, with `A3` + `STPrem`): **(I)** induction is unreliable; **(II)** the selector is non-invariant and **bearerless**; or **(III)** it has a **non-physical**, constructively necessary bearer. For Oppy's `natExhausts`, horn (III) is closed (`induction_needs_borne_selector`).
 - **Tu quoque:** theism also needs a biased measure; the difference is whether it has a bearer, which hinges on the declared bridge `MeasureBorne`. Hume embraces the skeptical horn (I) at zero internal cost.
 
-### 5.2 Pearl-Style Fixed-Point Indeterminacy (`§156`)
+### 6.2 Pearl-Style Fixed-Point Indeterminacy (`§156`)
 - **`pearl_unified`**: closed loops (`A ↔ B`), sourceless infinite regresses, well-founded systems with a **contingent** root, and primary evil (`¬AsymDep`) all admit **two or more existence solutions**.
 - **`fix_unique`**, **`necessary_root_unique`**: uniqueness holds only under `WF` with every root **necessary**. Uniqueness is supplied by **our** necessity premise `Nec`, not obtained for free, and indeterminacy is a cost rather than a contradiction.
 
-### 5.3 Solomonoff / MDL and Anti-Dawkins (`§157`, `§160`)
+### 6.3 Solomonoff / MDL and Anti-Dawkins (`§157`, `§160`)
 - **`pointing_cost`**, **`table_law_same_tie`**, **`mdl_pincer`**: in a fixed language, pointing to almost any `w0` requires an ~`n`-bit lookup table; raw likelihood puts table and law in the same irreducible tie (`tie_irreducible`). Without a compression prior, laws do not beat tables (undercutting induction); with one, brute pointing to `w0` is penalized.
 - **`threshold_naming_cost`**, **`zab_constant_no_pointing`**: naming `N` boundaries requires ~`log N` bits; a constant-complexity predicate like `ZAB` does not single out `w0`.
 - **Dawkins honesty:** low/constant complexity of an agential ground is explicitly a **premise**, not a theorem.
 
-### 5.4 Spinoza–Rowe Collapse and Residual Symmetry (`§158`, `§161`)
+### 6.4 Spinoza–Rowe Collapse and Residual Symmetry (`§158`, `§161`)
 - **`spinoza_rowe_collapse`** (**0 axioms**): `□G ∧ □(G → w0) → □w0`, contradicting contingency. This applies **symmetrically** to a deterministic impersonal ground (Spinoza) **and** to an agent whose choice is necessitated by goodness (Rowe).
 - **`open_chain_no_best`**, **`tie_no_determination`**, **`tie_breaks_equivariance`**, **`tie_no_contrastive`**: when value has no unique optimum, no equivariant deterministic rule breaks a tie — neither an impersonal law nor a necessitated choice. Between tied optima, there is no contrastive value explanation.
 
-### 5.5 Qualitative Twins and Rigidity (`§159`)
+### 6.5 Qualitative Twins and Rigidity (`§159`)
 - **`qualitative_twins_not_rigid`**, **`rigid_requires_haecceity`**: two qualitatively indistinguishable individuals yield a non-trivial involution, refuting rigidity unless laws discriminate by primitive **haecceity** or distinct modal profiles.
 - Rigid models with distinct profiles survive cheaply (`MRig`). We explicitly do **not** claim rigid models have measure zero (which would be false in the graph analogue; cf. Erdős & Rényi, 1963).
 
-### 5.6 Bounded Value Asymmetry (`§153`, `§167`)
+### 6.6 Bounded Value Asymmetry (`§153`, `§167`)
 Generalizing `AsymDep` (`s ≤ g` and `∀ g, Feas g 0`) to arbitrary finite ratios `c`:
 `AsymDepBounded c Feas := (∀ g s, Feas g s → s ≤ c · g) ∧ ∀ g, Feas g 0` (`asymdep_is_bounded_one`).
 
@@ -138,7 +174,7 @@ Generalizing `AsymDep` (`s ≤ g` and `∀ g, Feas g 0`) to arbitrary finite rat
 
 ---
 
-## 6. Corpus-Anchored Retractions (`§137`, `§165–§166`)
+## 7. Corpus-Anchored Retractions (`§137`, `§165–§166`)
 
 All citations were verified against their sources on `2026-11-25`. Every formal translation from prose to predicate is explicitly tagged as our **BRIDGE**.
 
@@ -157,7 +193,7 @@ All citations were verified against their sources on `2026-11-25`. Every formal 
 
 ---
 
-## 7. The Side-by-Side Bill (`§0.4`, `comparative_bill`)
+## 8. The Side-by-Side Bill (`§0.4`, `comparative_bill`)
 
 | Axis | Consistent Naturalist's Bill | `F*+` Theist's Bill |
 |---|---|---|
@@ -171,7 +207,7 @@ All citations were verified against their sources on `2026-11-25`. Every formal 
 
 ---
 
-## 8. Prior Art and Attribution
+## 9. Prior Art and Attribution
 
 1. **Alessio Montagner** (direct precedent in Lean 4):
    - *"A Contingency Argument without the PSR"*, Zenodo, 2026, `doi:10.5281/zenodo.18253994` (Lean 4, Prover9, Mace4).
@@ -181,7 +217,7 @@ All citations were verified against their sources on `2026-11-25`. Every formal 
 
 ---
 
-## 9. Axiom Classification Summary (`§169`)
+## 10. Axiom Classification Summary (`§169`)
 
 - **`v3.19` additions (`§165–§168`, `39` new theorems):** `12` constructive (`0` axioms, including `open_bar_inconsistent`, `open_bar_core`), `16` choice-free (`propext` / `Quot.sound` only, including `law_asymmetry_bounded`, `papineau_retracts`, `open_bar_second_core`, `open_bar_doubly_refuted`, `foot_law_incompatible`), and `11` classical (`carroll_reliability_price`, `bounded_denial_price`, `core2_minimal`, `cores_independent`).
 - **`v3.18` additions (`§150–§163`, `60` theorems):** `19` constructive (`0` axioms), `23` choice-free, `18` classical (`§164`).
@@ -189,7 +225,7 @@ All citations were verified against their sources on `2026-11-25`. Every formal 
 
 ---
 
-## 10. Explicit Limitations and What Was Not Achieved
+## 11. Explicit Limitations and What Was Not Achieved
 
 To prevent any misreading, we list every boundary explicitly:
 
@@ -204,7 +240,7 @@ To prevent any misreading, we list every boundary explicitly:
 
 ---
 
-## 11. Verified References
+## 12. Verified References
 
 - Anglin, W. & Goetz, S. (1982). "Evil is Privation." *International Journal for Philosophy of Religion* 13: 3–12. `doi:10.1007/bf00148934`
 - Benzmüller, C. & Woltzenlogel Paleo, B. (2014). "Automating Gödel's Ontological Proof of God's Existence with Higher-order Automated Theorem Provers." *ECAI 2014*, pp. 93–98. `doi:10.3233/978-1-61499-419-0-93`
